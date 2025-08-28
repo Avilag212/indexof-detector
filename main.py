@@ -14,16 +14,18 @@ def analisar_html(response):
 
 def analisar_linhas(conteudo, url_base):
     for linha in conteudo.splitlines():
-        if ": 200" in linha:
-            recurso = linha.split()[0]
-            url = url_base + recurso
-            response = executar_request(url)
-            analisar_html(response)
+        recurso = linha.split()[0]
+        url = url_base.rstrip('/') + '/' + recurso.lstrip('/')
+        response = executar_request(url)
+        analisar_html(response)
+
 def carregar_arquivo(caminho_arquivo):
     with open(caminho_arquivo, 'r', encoding='utf-8') as f:
         return f.read()
 
 if __name__ == "__main__":
+
+    print(f"IndexOf Finder - v1.1\nAutor: Avilag212\n")
 
     if len(sys.argv) < 3:
         print("Uso: python main.py <caminho_do_arquivo> <url_base>")
